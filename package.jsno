@@ -1,7 +1,7 @@
 {
   "name": "facebook-automation-suite",
   "version": "1.0.0",
-  "description": "Message sender + Group name locker using fca",
+  "description": "Facebook Message Sender & Group Name Guardian",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -9,8 +9,12 @@
   "dependencies": {
     "express": "^4.18.2",
     "multer": "^1.4.5-lts.1",
-    "josh-fca": "^1.4.9",
-    "fs": "^0.0.1-security",
-    "path": "^0.12.7"
-  }
+    "josh-fca": "^1.4.9"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": ["facebook", "messenger", "automation", "fca"],
+  "author": "Prince",
+  "license": "MIT"
 }
