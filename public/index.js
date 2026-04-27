@@ -1,641 +1,597 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>FBC Toolkit | Advanced Messenger Suite</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Nexus Automata | Facebook Suite</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Chart.js CDN for smooth visuals (lightweight) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            min-height: 100vh;
-            color: #f1f5f9;
-        }
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+      font-family: 'Inter', sans-serif;
+      color: #eef5ff;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
 
-        /* Glassmorphism container */
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border-radius: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        }
+    /* neomorphic glass container */
+    .glass-panel {
+      background: rgba(12, 20, 30, 0.55);
+      backdrop-filter: blur(14px);
+      border-radius: 2rem;
+      border: 1px solid rgba(72, 187, 255, 0.25);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: all 0.2s ease;
+    }
 
-        .login-container {
-            max-width: 450px;
-            margin: 10vh auto;
-            padding: 2rem;
-        }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
 
-        .dashboard-container {
-            max-width: 1400px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-        }
+    /* header area */
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #c0f2ff, #3b9eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .badge {
+      background: #1e2a3e80;
+      backdrop-filter: blur(4px);
+      border-radius: 60px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid #2d4a77;
+    }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
+    /* tabs */
+    .tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: rgba(20, 30, 45, 0.7);
+      border: none;
+      padding: 0.75rem 1.6rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #b9d0f0;
+      backdrop-filter: blur(8px);
+      font-family: 'Inter', monospace;
+      letter-spacing: 0.2px;
+    }
+    .tab-btn i {
+      margin-right: 8px;
+    }
+    .tab-btn.active {
+      background: #1f6392cc;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,160,255,0.2);
+      border: 1px solid #3f9eff;
+    }
+    .tab-pane {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+    .tab-pane.active-pane {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(5px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
 
-        .logo h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .logo p {
-            font-size: 0.85rem;
-            color: #94a3b8;
-        }
-
-        .logout-btn {
-            background: rgba(239, 68, 68, 0.2);
-            border: 1px solid rgba(239, 68, 68, 0.5);
-            padding: 0.6rem 1.2rem;
-            border-radius: 2rem;
-            color: #f87171;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .logout-btn:hover {
-            background: rgba(239, 68, 68, 0.4);
-            border-color: #ef4444;
-        }
-
-        /* Tabs */
-        .tabs {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: transparent;
-            border: none;
-            color: #94a3b8;
-            font-weight: 600;
-            padding: 0.75rem 1.5rem;
-            border-radius: 2rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.95rem;
-        }
-
-        .tab-btn i {
-            margin-right: 0.5rem;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            color: white;
-            box-shadow: 0 4px 12px rgba(59,130,246,0.3);
-        }
-
-        .tab-pane {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-pane.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-
-        /* Cards & forms */
-        .form-card {
-            background: rgba(15, 23, 42, 0.8);
-            border-radius: 1.5rem;
-            padding: 1.8rem;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: #cbd5e1;
-            font-size: 0.85rem;
-        }
-
-        input, textarea, select {
-            width: 100%;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 1rem;
-            padding: 0.75rem 1rem;
-            color: #f1f5f9;
-            font-family: monospace;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
-        }
-
-        button {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 2rem;
-            font-weight: 600;
-            color: white;
-            cursor: pointer;
-            transition: transform 0.1s, opacity 0.2s;
-            font-size: 0.9rem;
-        }
-
-        button:active {
-            transform: scale(0.97);
-        }
-
-        button.danger {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-        }
-
-        .tasks-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .task-card {
-            background: rgba(15, 23, 42, 0.7);
-            border-radius: 1.2rem;
-            padding: 1.2rem;
-            border-left: 4px solid #3b82f6;
-            transition: all 0.2s;
-        }
-
-        .task-card.running {
-            border-left-color: #10b981;
-        }
-
-        .task-card.stopped {
-            border-left-color: #6b7280;
-        }
-
-        .task-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.8rem;
-        }
-
-        .task-uid {
-            font-weight: 700;
-            font-family: monospace;
-            background: #1e293b;
-            padding: 0.2rem 0.6rem;
-            border-radius: 2rem;
-            font-size: 0.7rem;
-        }
-
-        .status-badge {
-            font-size: 0.7rem;
-            padding: 0.2rem 0.6rem;
-            border-radius: 2rem;
-            background: rgba(0,0,0,0.5);
-        }
-
-        .status-running { color: #34d399; }
-        .status-stopped { color: #9ca3af; }
-
-        .task-info {
-            font-size: 0.8rem;
-            color: #cbd5e1;
-            margin: 0.5rem 0;
-            line-height: 1.4;
-        }
-
-        .stop-btn {
-            background: #dc2626;
-            margin-top: 0.6rem;
-            width: 100%;
-            padding: 0.5rem;
-            font-size: 0.75rem;
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: #1e293b;
-            padding: 0.8rem 1.5rem;
-            border-radius: 2rem;
-            box-shadow: 0 10px 25px -5px black;
-            border-left: 4px solid #3b82f6;
-            z-index: 1000;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        .loading {
-            opacity: 0.7;
-            pointer-events: none;
-        }
-
-        hr {
-            border-color: #334155;
-            margin: 1rem 0;
-        }
-    </style>
+    /* cards & forms */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.8rem;
+    }
+    .card {
+      background: rgba(8, 14, 23, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 1.6rem;
+      padding: 1.4rem 1.8rem;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      transition: transform 0.1s ease;
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 1.4rem;
+      border-left: 4px solid #2b9eff;
+      padding-left: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #98b1e6;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: #0f172ad9;
+      border: 1px solid #2d3e62;
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      color: white;
+      font-family: 'Inter', monospace;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      margin-bottom: 1rem;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #3b9eff;
+      box-shadow: 0 0 0 2px #3b9eff33;
+    }
+    button {
+      background: linear-gradient(95deg, #1266b0, #0e4b82);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    button:hover {
+      background: linear-gradient(95deg, #1e7bc9, #13609b);
+      transform: scale(0.98);
+      box-shadow: 0 6px 14px rgba(0,160,255,0.2);
+    }
+    .danger-btn {
+      background: linear-gradient(95deg, #a13333, #6e2323);
+    }
+    .danger-btn:hover {
+      background: linear-gradient(95deg, #bf4040, #8f2f2f);
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #1f3a4b;
+    }
+    .running {
+      background: #0f7b3ecc;
+      color: #c0ffd0;
+    }
+    .stopped {
+      background: #5a2e2ecc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      padding: 0.9rem 0.5rem;
+      border-bottom: 1px solid #2c405e;
+      text-align: left;
+    }
+    th {
+      color: #9bb9f0;
+      font-weight: 500;
+    }
+    .task-actions button {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.7rem;
+      background: #2c3952;
+    }
+    .scroll-table {
+      overflow-x: auto;
+    }
+    hr {
+      border-color: #2a405e;
+      margin: 1rem 0;
+    }
+    .footer-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      margin-top: 1.5rem;
+      color: #8199c7;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0a1424dd;
+      backdrop-filter: blur(12px);
+      border-left: 5px solid #2b9eff;
+      border-radius: 1rem;
+      padding: 0.8rem 1.5rem;
+      z-index: 999;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .card { padding: 1rem; }
+    }
+    i.fa, i.far, i.fas {
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
-
-<div id="loginPage">
-    <div class="glass-card login-container">
-        <div style="text-align: center; margin-bottom: 2rem;">
-            <i class="fas fa-bolt" style="font-size: 3rem; background: linear-gradient(135deg,#60a5fa,#c084fc); -webkit-background-clip: text; background-clip: text; color: transparent;"></i>
-            <h2 style="margin-top: 0.5rem;">FBC Toolkit</h2>
-            <p style="color: #94a3b8;">Messenger automation suite</p>
-        </div>
-        <form id="loginForm">
-            <div class="form-group">
-                <label><i class="fas fa-user"></i> Username</label>
-                <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="off" required>
-            </div>
-            <div class="form-group">
-                <label><i class="fas fa-lock"></i> Password</label>
-                <input type="password" id="loginPassword" placeholder="Enter password" required>
-            </div>
-            <button type="submit" style="width: 100%;"><i class="fas fa-arrow-right-to-bracket"></i> Login</button>
-        </form>
-        <div id="loginError" style="color: #f87171; margin-top: 1rem; text-align: center; font-size: 0.85rem;"></div>
+<div class="container">
+  <div class="logo-area">
+    <div>
+      <h1><i class="fas fa-robot"></i> Nexus Automata</h1>
+      <div style="font-size:0.8rem; opacity:0.7;">facebook messenger suite | persistent tasks</div>
     </div>
-</div>
+    <div class="badge"><i class="fas fa-database"></i> auto-recovery active</div>
+  </div>
 
-<div id="dashboardPage" style="display: none;">
-    <div class="dashboard-container">
-        <div class="header">
-            <div class="logo">
-                <h1><i class="fas fa-comment-dots"></i> FBC Toolkit</h1>
-                <p>Advanced messenger automation · Persistent sessions</p>
-            </div>
-            <button id="logoutBtnMain" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-        </div>
+  <!-- Tabs navigation -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-dashboard"><i class="fas fa-chart-line"></i> Dashboard</button>
+    <button class="tab-btn" data-tab="tab-message"><i class="fas fa-paper-plane"></i> Message Sender</button>
+    <button class="tab-btn" data-tab="tab-group"><i class="fas fa-users"></i> Group Name Lock</button>
+    <button class="tab-btn" data-tab="tab-login"><i class="fas fa-key"></i> Admin Auth</button>
+  </div>
 
-        <div class="tabs">
-            <button class="tab-btn active" data-tab="tasks"><i class="fas fa-tasks"></i> Active Tasks</button>
-            <button class="tab-btn" data-tab="message"><i class="fas fa-paper-plane"></i> Message Sender</button>
-            <button class="tab-btn" data-tab="group"><i class="fas fa-users"></i> Group Monitor</button>
-        </div>
-
-        <!-- Active Tasks Pane -->
-        <div class="tab-pane active" id="tasksPane">
-            <div class="form-card">
-                <h3><i class="fas fa-list-ul"></i> Running & Stopped Tasks</h3>
-                <div id="tasksContainer" class="tasks-grid" style="margin-top: 1.5rem;">
-                    <div style="text-align: center; padding: 2rem; color:#64748b;">Loading tasks...</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Message Sender Pane -->
-        <div class="tab-pane" id="messagePane">
-            <div class="form-card">
-                <h3><i class="fas fa-cookie-bite"></i> 1. Login with Cookies</h3>
-                <div class="form-group">
-                    <label>Facebook Cookies (format: c_user=xxx; xs=xxx; ...)</label>
-                    <textarea id="msgCookies" rows="3" placeholder="c_user=123456789; xs=abcdef; fr=0..."></textarea>
-                </div>
-                <button id="msgLoginBtn"><i class="fas fa-sign-in-alt"></i> Login & Get UID</button>
-                <div id="msgLoginResult" style="margin-top: 1rem; font-size:0.8rem;"></div>
-            </div>
-
-            <div class="form-card">
-                <h3><i class="fas fa-play-circle"></i> 2. Start Message Task</h3>
-                <div class="form-group">
-                    <label>Hater's Name (prefix)</label>
-                    <input type="text" id="hatersName" placeholder="e.g., Devil">
-                </div>
-                <div class="form-group">
-                    <label>Target UID (User or Group ID)</label>
-                    <input type="text" id="targetUid" placeholder="1000xxxxxx">
-                </div>
-                <div class="form-group">
-                    <label>Delay (seconds between messages)</label>
-                    <input type="number" id="msgDelay" value="5">
-                </div>
-                <div class="form-group">
-                    <label>Messages File (.txt) — one message per line</label>
-                    <input type="file" id="messagesFile" accept=".txt">
-                </div>
-                <button id="startMsgTaskBtn"><i class="fas fa-rocket"></i> Start Sending</button>
-            </div>
-        </div>
-
-        <!-- Group Monitor Pane -->
-        <div class="tab-pane" id="groupPane">
-            <div class="form-card">
-                <h3><i class="fas fa-shield-alt"></i> Group Name Lock</h3>
-                <div class="form-group">
-                    <label>Facebook Cookies</label>
-                    <textarea id="groupCookies" rows="3" placeholder="c_user=...; xs=..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Group ID (thread id)</label>
-                    <input type="text" id="groupId" placeholder="1234567890">
-                </div>
-                <div class="form-group">
-                    <label>Desired locked group name</label>
-                    <input type="text" id="desiredGroupName" placeholder="Locked by FBC">
-                </div>
-                <button id="startGroupBtn"><i class="fas fa-lock"></i> Start Monitoring</button>
-                <p style="font-size:0.7rem; margin-top:1rem; color:#94a3b8;"><i class="fas fa-info-circle"></i> Monitors every 5s & auto-fixes name + sends warning message.</p>
-            </div>
-        </div>
+  <!-- DASHBOARD PANE (tasks list) -->
+  <div id="tab-dashboard" class="tab-pane active-pane">
+    <div class="glass-panel" style="padding: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap:wrap;">
+        <h3><i class="fas fa-tasks"></i> Active & Recovered Tasks</h3>
+        <button id="refreshTasksBtn" style="background:#1f4970;"><i class="fas fa-sync-alt"></i> Refresh</button>
+      </div>
+      <div class="scroll-table" style="margin-top: 1rem;">
+        <table id="taskTable">
+          <thead>
+            <tr><th>UID</th><th>Type</th><th>Target / Group</th><th>Delay(s)</th><th>Status</th><th>Uptime</th><th>Cookie</th><th>Action</th></tr>
+          </thead>
+          <tbody id="taskTableBody">
+            <tr><td colspan="8" style="text-align:center;">Loading tasks...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer-stats">
+        <span><i class="fas fa-power-off"></i> Tasks auto-resume on boot</span>
+        <span><i class="fas fa-shield-alt"></i> cookie validation + auto expiry</span>
+      </div>
     </div>
+  </div>
+
+  <!-- MESSAGE SENDER PANE -->
+  <div id="tab-message" class="tab-pane">
+    <div class="grid-2col">
+      <!-- login card (cookies) -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-sign-in-alt"></i> Step 1: FB Cookie Login</div>
+        <label><i class="fas fa-cookie-bite"></i> Facebook cookies (string format: key=value; key2=value2)</label>
+        <textarea id="msgCookies" rows="3" placeholder="Example: c_user=123456; xs=xxxx; fr=xxxx;"></textarea>
+        <button id="msgLoginBtn"><i class="fas fa-unlock-alt"></i> Authenticate & Load UID</button>
+        <div id="msgLoginResult" style="margin-top: 10px; font-size:0.8rem;"></div>
+      </div>
+
+      <!-- start task card -->
+      <div class="card">
+        <div class="card-title"><i class="fas fa-rocket"></i> Step 2: Start Message Spam</div>
+        <label>Target UID / User ID</label>
+        <input type="text" id="targetUid" placeholder="e.g., 1000123456789">
+        <label>Hater's name (prefix)</label>
+        <input type="text" id="hatersName" placeholder="Example: ToxicBot">
+        <label>Delay between messages (seconds)</label>
+        <input type="number" id="msgDelay" value="5" step="1">
+        <label>Upload messages file (.txt, new line each message)</label>
+        <input type="file" id="msgFile" accept=".txt">
+        <button id="startMsgTaskBtn"><i class="fas fa-play"></i> Start Bulk Messaging</button>
+        <div id="msgTaskStatus" style="margin-top:8px; font-size:0.75rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP MONITOR PANE -->
+  <div id="tab-group" class="tab-pane">
+    <div class="grid-2col">
+      <div class="card">
+        <div class="card-title"><i class="fas fa-lock"></i> Group Lock Controller</div>
+        <label>Cookies (same format: c_user=...; xs=...)</label>
+        <textarea id="groupCookies" rows="3" placeholder="Paste Facebook cookies"></textarea>
+        <label>Group ID (conversation id)</label>
+        <input type="text" id="groupId" placeholder="Group thread ID">
+        <label>Desired locked group name</label>
+        <input type="text" id="desiredGroupName" placeholder="Locked Name by Nexus">
+        <button id="startGroupMonitorBtn"><i class="fas fa-chalkboard"></i> Start Group Name Guardian</button>
+        <div id="groupMonitorResult" style="margin-top: 12px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fas fa-info-circle"></i> How it works</div>
+        <p style="font-size:0.85rem; line-height:1.5;">Every 5 seconds the bot will fetch group name, if changed it automatically reverts to desired name and sends a warning message. Works with multiple accounts. Cookie auto-recovery ensures tasks survive server restart.</p>
+        <hr>
+        <i class="fas fa-shield-alt"></i> <strong>Note:</strong> For group lock, tasks resume automatically. Use dashboard to stop any running task.
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN AUTH PANE (simple login required before any API action) -->
+  <div id="tab-login" class="tab-pane">
+    <div class="glass-panel" style="max-width: 500px; margin: 0 auto; padding: 2rem;">
+      <div style="text-align:center;"><i class="fas fa-user-shield" style="font-size:2rem;"></i></div>
+      <h3 style="text-align:center;">Admin Authentication</h3>
+      <label>Username</label>
+      <input type="text" id="adminUsername" placeholder="Prince" autocomplete="off">
+      <label>Password</label>
+      <input type="password" id="adminPassword" placeholder="••••••">
+      <button id="adminLoginBtn"><i class="fas fa-sign-in-alt"></i> Access Dashboard</button>
+      <div id="authMsg" style="margin-top: 12px; text-align:center;"></div>
+      <div style="font-size:0.7rem; margin-top: 15px; text-align:center;">default: Prince / Prince (as per backend)</div>
+    </div>
+  </div>
 </div>
 
 <script>
-    // --- Auth ---
-    const VALID_USER = "YAMDHUD";
-    const VALID_PASS = "YAMDHUD";
+  // ---------- GLOBALS ----------
+  let authToken = false;     // simple session (will be stored in memory)
+  let currentTasks = [];
 
-    // DOM elements
-    const loginPage = document.getElementById('loginPage');
-    const dashboardPage = document.getElementById('dashboardPage');
-    const loginForm = document.getElementById('loginForm');
-    const loginError = document.getElementById('loginError');
-    const logoutBtn = document.getElementById('logoutBtnMain');
-    
-    // Tabs
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const panes = document.querySelectorAll('.tab-pane');
-    
-    // Message sender
-    const msgLoginBtn = document.getElementById('msgLoginBtn');
-    const msgCookies = document.getElementById('msgCookies');
-    const msgLoginResult = document.getElementById('msgLoginResult');
-    const startMsgTaskBtn = document.getElementById('startMsgTaskBtn');
-    
-    // Group monitor
-    const startGroupBtn = document.getElementById('startGroupBtn');
-    
-    let currentUidCache = null;
-
-    // Helper to show toast
-    function showToast(message, isError = false) {
-        const toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${message}`;
-        toast.style.borderLeftColor = isError ? '#ef4444' : '#10b981';
-        document.body.appendChild(toast);
-        setTimeout(() => toast.remove(), 3000);
+  // Helper: check auth before any request (except login)
+  async function apiRequest(url, options = {}) {
+    if (!authToken && !url.includes('/login')) {
+      showToast("⚠️ Please login first (Admin tab)", "warning");
+      throw new Error("not authenticated");
     }
-
-    // Load tasks from API
-    async function refreshTasks() {
-        try {
-            const res = await fetch('/api/tasks');
-            const data = await res.json();
-            const tasks = data.tasks || [];
-            const container = document.getElementById('tasksContainer');
-            if (tasks.length === 0) {
-                container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; background:#1e293b80; border-radius:1rem;">✨ No active tasks. Start one from Message Sender or Group Monitor.</div>`;
-                return;
-            }
-            container.innerHTML = tasks.map(task => `
-                <div class="task-card ${task.status}">
-                    <div class="task-header">
-                        <span class="task-uid"><i class="fas fa-id-card"></i> ${task.uid.slice(0,12)}...</span>
-                        <span class="status-badge ${task.status === 'running' ? 'status-running' : 'status-stopped'}">
-                            ${task.status === 'running' ? '<i class="fas fa-play"></i> Running' : '<i class="fas fa-stop"></i> Stopped'}
-                        </span>
-                    </div>
-                    <div class="task-info">
-                        <div><i class="fas fa-tag"></i> Type: ${task.type === 'group' ? 'Group Monitor' : 'Message Spam'}</div>
-                        <div><i class="fas fa-bullseye"></i> Target: ${task.targetUid || task.groupId || 'N/A'}</div>
-                        ${task.hatersName ? `<div><i class="fas fa-user-tag"></i> Prefix: ${task.hatersName}</div>` : ''}
-                        ${task.desiredGroupName ? `<div><i class="fas fa-signature"></i> Desired Name: ${task.desiredGroupName}</div>` : ''}
-                        <div><i class="fas fa-hourglass-half"></i> Delay: ${task.delay || '5s'}</div>
-                        <div><i class="fas fa-chart-line"></i> Uptime: ${task.uptime || '0s'}</div>
-                        <div><i class="fas fa-cookie"></i> Cookie: ${task.cookieStatus === 'valid' ? '✅ Valid' : '⚠️ Expired'}</div>
-                        <div><i class="fas fa-step-forward"></i> Progress: Msg #${task.currentIndex || 0}</div>
-                    </div>
-                    <button class="stop-btn" data-uid="${task.uid}"><i class="fas fa-ban"></i> Stop Task</button>
-                </div>
-            `).join('');
-            
-            // attach stop handlers
-            document.querySelectorAll('.stop-btn').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    const uid = btn.getAttribute('data-uid');
-                    const res = await fetch('/api/stop', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ uid })
-                    });
-                    const result = await res.json();
-                    showToast(result.message, !result.success);
-                    refreshTasks();
-                });
-            });
-        } catch (err) {
-            console.error(err);
-        }
+    const res = await fetch(url, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
+    });
+    if (res.status === 401) {
+      authToken = false;
+      showToast("Session expired, re-login required", "error");
+      throw new Error("auth fail");
     }
+    return res.json();
+  }
 
-    // Login handler
-    loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const username = document.getElementById('loginUsername').value.trim();
-        const password = document.getElementById('loginPassword').value.trim();
-        loginError.innerText = '';
-        try {
-            const res = await fetch('/api/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password })
-            });
-            const data = await res.json();
-            if (data.success) {
-                localStorage.setItem('fbc_auth', 'true');
-                loginPage.style.display = 'none';
-                dashboardPage.style.display = 'block';
-                refreshTasks();
-                setInterval(refreshTasks, 5000);
-                showToast(`Welcome, ${username}!`, false);
-            } else {
-                loginError.innerText = 'Invalid username or password.';
-            }
-        } catch (err) {
-            loginError.innerText = 'Server error.';
-        }
-    });
-
-    logoutBtn.addEventListener('click', () => {
-        localStorage.removeItem('fbc_auth');
-        loginPage.style.display = 'block';
-        dashboardPage.style.display = 'none';
-        showToast('Logged out successfully');
-    });
-
-    // Tab switching
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const tabId = btn.getAttribute('data-tab');
-            tabBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            panes.forEach(pane => pane.classList.remove('active'));
-            if (tabId === 'tasks') document.getElementById('tasksPane').classList.add('active');
-            if (tabId === 'message') document.getElementById('messagePane').classList.add('active');
-            if (tabId === 'group') document.getElementById('groupPane').classList.add('active');
-        });
-    });
-
-    // ----- Message Sender Login (cookies) -----
-    msgLoginBtn.addEventListener('click', async () => {
-        const cookies = msgCookies.value.trim();
-        if (!cookies) {
-            showToast('Please paste Facebook cookies', true);
-            return;
-        }
-        msgLoginBtn.classList.add('loading');
-        msgLoginBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Logging...';
-        try {
-            const res = await fetch('/api/message-sender/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ cookies })
-            });
-            const data = await res.json();
-            if (data.success) {
-                currentUidCache = data.uid;
-                msgLoginResult.innerHTML = `<span style="color:#34d399;">✅ Login successful! UID: ${data.uid}</span>`;
-                showToast(`Logged as ${data.uid}`);
-            } else {
-                msgLoginResult.innerHTML = `<span style="color:#f87171;">❌ Login failed: ${data.error || 'invalid cookies'}</span>`;
-                showToast('Cookie login failed', true);
-            }
-        } catch (err) {
-            msgLoginResult.innerHTML = `<span style="color:#f87171;">❌ Server error</span>`;
-        } finally {
-            msgLoginBtn.classList.remove('loading');
-            msgLoginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login & Get UID';
-        }
-    });
-
-    // Start message task
-    startMsgTaskBtn.addEventListener('click', async () => {
-        const hatersName = document.getElementById('hatersName').value.trim();
-        const targetUid = document.getElementById('targetUid').value.trim();
-        const delay = document.getElementById('msgDelay').value;
-        const fileInput = document.getElementById('messagesFile');
-        
-        if (!hatersName || !targetUid || !delay || !fileInput.files.length) {
-            showToast('Please fill all fields and select a messages file', true);
-            return;
-        }
-        const formData = new FormData();
-        formData.append('hatersName', hatersName);
-        formData.append('targetUid', targetUid);
-        formData.append('delay', delay);
-        formData.append('messages', fileInput.files[0]);
-        
-        startMsgTaskBtn.classList.add('loading');
-        startMsgTaskBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Starting...';
-        try {
-            const res = await fetch('/api/message-sender/start', {
-                method: 'POST',
-                body: formData
-            });
-            const data = await res.json();
-            if (data.success) {
-                showToast('Message task started!');
-                refreshTasks();
-                document.querySelector('.tab-btn[data-tab="tasks"]').click();
-            } else {
-                showToast(data.error || 'Failed to start', true);
-            }
-        } catch (err) {
-            showToast('Server error', true);
-        } finally {
-            startMsgTaskBtn.classList.remove('loading');
-            startMsgTaskBtn.innerHTML = '<i class="fas fa-rocket"></i> Start Sending';
-        }
-    });
-
-    // Group monitor start
-    startGroupBtn.addEventListener('click', async () => {
-        const cookies = document.getElementById('groupCookies').value.trim();
-        const groupId = document.getElementById('groupId').value.trim();
-        const desiredGroupName = document.getElementById('desiredGroupName').value.trim();
-        if (!cookies || !groupId || !desiredGroupName) {
-            showToast('Cookies, Group ID, and Desired Name are required', true);
-            return;
-        }
-        startGroupBtn.classList.add('loading');
-        startGroupBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Starting monitor...';
-        try {
-            const res = await fetch('/api/group-monitor/start', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ cookies, groupId, desiredGroupName })
-            });
-            const data = await res.json();
-            if (data.success) {
-                showToast(`Group monitor started! UID: ${data.uid}`);
-                refreshTasks();
-                document.querySelector('.tab-btn[data-tab="tasks"]').click();
-            } else {
-                showToast(data.error || 'Failed to start', true);
-            }
-        } catch (err) {
-            showToast('Server error', true);
-        } finally {
-            startGroupBtn.classList.remove('loading');
-            startGroupBtn.innerHTML = '<i class="fas fa-lock"></i> Start Monitoring';
-        }
-    });
-
-    // Auto-check auth on load
-    if (localStorage.getItem('fbc_auth') === 'true') {
-        // verify with server quickly by hitting /api/tasks, but we just show dashboard then tasks fetch may fail if session expired but login credentials are hardcoded so it's fine.
-        loginPage.style.display = 'none';
-        dashboardPage.style.display = 'block';
-        refreshTasks();
-        setInterval(refreshTasks, 6000);
-    } else {
-        loginPage.style.display = 'block';
-        dashboardPage.style.display = 'none';
+  // show toast notifications
+  function showToast(msg, type = "info") {
+    let toastDiv = document.querySelector('.toast-msg');
+    if (!toastDiv) {
+      toastDiv = document.createElement('div');
+      toastDiv.className = 'toast-msg';
+      document.body.appendChild(toastDiv);
     }
+    toastDiv.innerHTML = `<i class="fas ${type === 'error' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i> ${msg}`;
+    toastDiv.style.opacity = '1';
+    setTimeout(() => { toastDiv.style.opacity = '0'; setTimeout(() => toastDiv.remove(), 800); }, 3000);
+  }
+
+  // Load tasks from /api/tasks
+  async function fetchTasks() {
+    if (!authToken) return;
+    try {
+      const res = await fetch('/api/tasks');
+      const data = await res.json();
+      if (data.tasks) {
+        currentTasks = data.tasks;
+        renderTaskTable(data.tasks);
+      }
+    } catch (err) {
+      console.warn(err);
+    }
+  }
+
+  function renderTaskTable(tasks) {
+    const tbody = document.getElementById('taskTableBody');
+    if (!tasks.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">✨ No tasks active. Start one! ✨</td></tr>';
+      return;
+    }
+    let html = '';
+    tasks.forEach(task => {
+      const targetInfo = task.type === 'message' ? `👤 ${task.targetUid || 'N/A'}` : `👥 ${task.groupId || 'N/A'} <br> <span style="font-size:0.7rem;">🔒 ${task.desiredGroupName}</span>`;
+      const cookieStatus = task.cookieStatus === 'valid' ? '<span style="color:#6fcf97;">✔️ valid</span>' : '<span style="color:#e67e22;">⚠️ expired</span>';
+      html += `<tr>
+        <td><code>${task.uid.slice(0,10)}..</code></td>
+        <td>${task.type === 'message' ? '<i class="fas fa-envelope"></i> Msg' : '<i class="fas fa-users"></i> Group'}</td>
+        <td>${targetInfo}</td>
+        <td>${task.delay || '-'}</td>
+        <td><span class="status-badge ${task.status === 'running' ? 'running' : 'stopped'}">${task.status}</span></td>
+        <td>${task.uptime || '0s'}</td>
+        <td>${cookieStatus}</td>
+        <td class="task-actions"><button class="stop-task-btn" data-uid="${task.uid}" style="background:#942828;"><i class="fas fa-stop"></i> Stop</button></td>
+      </tr>`;
+    });
+    tbody.innerHTML = html;
+    // attach stop handlers
+    document.querySelectorAll('.stop-task-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const uid = btn.getAttribute('data-uid');
+        if (!uid) return;
+        try {
+          const res = await apiRequest('/api/stop', { method: 'POST', body: JSON.stringify({ uid }) });
+          if (res.success) {
+            showToast(`✅ Stopped ${uid}`, "info");
+            fetchTasks();
+          } else showToast(res.message || "Failed", "error");
+        } catch(e) { showToast("Stop error", "error"); }
+      });
+    });
+  }
+
+  // Admin login
+  document.getElementById('adminLoginBtn')?.addEventListener('click', async () => {
+    const username = document.getElementById('adminUsername').value.trim();
+    const password = document.getElementById('adminPassword').value.trim();
+    if (!username || !password) {
+      showToast("Enter credentials", "error");
+      return;
+    }
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (data.success) {
+        authToken = true;
+        showToast(`Welcome ${username}`, "info");
+        document.getElementById('authMsg').innerHTML = '<span style="color:#6fcf97;">✅ Authenticated! You can use all features now.</span>';
+        await fetchTasks();
+        // Auto refresh tasks every 8 sec
+        if (window.taskInterval) clearInterval(window.taskInterval);
+        window.taskInterval = setInterval(() => { if(authToken) fetchTasks(); }, 8000);
+        // switch to dashboard tab
+        document.querySelector('.tab-btn[data-tab="tab-dashboard"]').click();
+      } else {
+        showToast("Invalid username/password", "error");
+        document.getElementById('authMsg').innerHTML = '<span style="color:#f4976e;">❌ Login failed</span>';
+      }
+    } catch(e) { showToast("Server error", "error"); }
+  });
+
+  // ----------------- MESSAGE SENDER LOGIN -----------------
+  document.getElementById('msgLoginBtn')?.addEventListener('click', async () => {
+    if (!authToken) { showToast("Please login as admin first", "error"); return; }
+    const cookiesRaw = document.getElementById('msgCookies').value.trim();
+    if (!cookiesRaw) { showToast("Paste cookies", "error"); return; }
+    const btn = document.getElementById('msgLoginBtn');
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Logging...';
+    try {
+      const res = await fetch('/api/message-sender/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cookies: cookiesRaw })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(`✅ Authenticated! UID: ${data.uid}`, "info");
+        document.getElementById('msgLoginResult').innerHTML = `<span style="color:#b0ffb0;">✔️ Login success, UID: ${data.uid}</span>`;
+      } else {
+        showToast(data.error || "Login failed", "error");
+        document.getElementById('msgLoginResult').innerHTML = `<span style="color:#ffb4a2;">❌ ${data.error}</span>`;
+      }
+    } catch(e) { showToast("Request error", "error"); }
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-unlock-alt"></i> Authenticate & Load UID';
+  });
+
+  // start MESSAGE task
+  document.getElementById('startMsgTaskBtn')?.addEventListener('click', async () => {
+    if (!authToken) { showToast("Admin login required", "error"); return; }
+    const targetUid = document.getElementById('targetUid').value.trim();
+    const hatersName = document.getElementById('hatersName').value.trim();
+    const delay = document.getElementById('msgDelay').value;
+    const fileInput = document.getElementById('msgFile');
+    if (!targetUid || !hatersName || !delay || !fileInput.files.length) {
+      showToast("Fill all fields and select .txt file", "error");
+      return;
+    }
+    const formData = new FormData();
+    formData.append('targetUid', targetUid);
+    formData.append('hatersName', hatersName);
+    formData.append('delay', delay);
+    formData.append('messages', fileInput.files[0]);
+    const btn = document.getElementById('startMsgTaskBtn');
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Starting...';
+    try {
+      const res = await fetch('/api/message-sender/start', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.success) {
+        showToast(data.message, "info");
+        document.getElementById('msgTaskStatus').innerHTML = `<span style="color:#98fb98;">✅ ${data.message}</span>`;
+        fetchTasks();
+      } else {
+        showToast(data.error || "start failed", "error");
+      }
+    } catch(e) { showToast("Network error", "error"); }
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-play"></i> Start Bulk Messaging';
+  });
+
+  // GROUP MONITOR start
+  document.getElementById('startGroupMonitorBtn')?.addEventListener('click', async () => {
+    if (!authToken) { showToast("Admin login required", "error"); return; }
+    const cookies = document.getElementById('groupCookies').value.trim();
+    const groupId = document.getElementById('groupId').value.trim();
+    const desiredGroupName = document.getElementById('desiredGroupName').value.trim();
+    if (!cookies || !groupId || !desiredGroupName) {
+      showToast("Cookies, Group ID and Desired name required", "error");
+      return;
+    }
+    const btn = document.getElementById('startGroupMonitorBtn');
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner"></i> Activating...';
+    try {
+      const res = await fetch('/api/group-monitor/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cookies, groupId, desiredGroupName })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(`✅ Group guardian started: ${data.uid}`, "info");
+        document.getElementById('groupMonitorResult').innerHTML = `<span style="color:#b3ffcf;">🔒 Active | UID: ${data.uid}</span>`;
+        fetchTasks();
+      } else {
+        showToast(data.error || "Failed to start", "error");
+        document.getElementById('groupMonitorResult').innerHTML = `<span style="color:#ffae9e;">❌ ${data.error}</span>`;
+      }
+    } catch(e) { showToast("Error", "error"); }
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-chalkboard"></i> Start Group Name Guardian';
+  });
+
+  // refresh tasks button
+  document.getElementById('refreshTasksBtn')?.addEventListener('click', () => { if(authToken) fetchTasks(); else showToast("Login first","error"); });
+
+  // ------ TAB SWITCHING preserve auth------
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panes = document.querySelectorAll('.tab-pane');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-tab');
+      panes.forEach(pane => pane.classList.remove('active-pane'));
+      document.getElementById(targetId).classList.add('active-pane');
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (targetId === 'tab-dashboard' && authToken) fetchTasks();
+    });
+  });
+
+  // On load if no auth, still allow login tab. After login, we auto refresh tasks.
+  console.log("Neo UI ready | Backend original logic intact");
 </script>
 </body>
 </html>
